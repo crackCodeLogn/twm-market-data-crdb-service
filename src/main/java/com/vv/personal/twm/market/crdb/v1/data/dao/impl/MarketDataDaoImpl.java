@@ -1,5 +1,6 @@
 package com.vv.personal.twm.market.crdb.v1.data.dao.impl;
 
+import com.google.common.collect.Lists;
 import com.vv.personal.twm.artifactory.generated.equitiesMarket.MarketDataProto;
 import com.vv.personal.twm.market.crdb.v1.data.dao.MarketDataDao;
 import com.vv.personal.twm.market.crdb.v1.data.entity.CompositePrimaryKey;
@@ -8,7 +9,6 @@ import com.vv.personal.twm.market.crdb.v1.data.repository.MarketDataRepository;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.assertj.core.util.Lists;
 import org.springframework.stereotype.Component;
 
 /**
@@ -53,24 +53,22 @@ public class MarketDataDaoImpl implements MarketDataDao {
       System.out.println(marketDataEntities); // todo - remove later
 
       Map<String, MarketDataProto.Ticker.Builder> tickerMap = new HashMap<>();
-      marketDataEntities.forEach(
-          marketDataEntity -> {
-            tickerMap.computeIfAbsent(
-                marketDataEntity.getId().getTicker(), k -> generateEmptyTicker(marketDataEntity));
-            tickerMap.computeIfPresent(
-                marketDataEntity.getId().getTicker(),
-                (k, ticker) -> ticker.addData(generateValue(marketDataEntity)));
-          });
+      marketDataEntities.forEach(marketDataEntity -> {
+        tickerMap.computeIfAbsent(
+            marketDataEntity.getId().getTicker(), k -> generateEmptyTicker(marketDataEntity));
+        tickerMap.computeIfPresent(
+            marketDataEntity.getId().getTicker(),
+            (k, ticker) -> ticker.addData(generateValue(marketDataEntity)));
+      });
 
       MarketDataProto.Portfolio.Builder portfolioBuilder = MarketDataProto.Portfolio.newBuilder();
       tickerMap
           .values()
-          .forEach(
-              ticker ->
-                  portfolioBuilder.addInstruments(
-                      MarketDataProto.Instrument.newBuilder()
-                          .setTicker(sortTickerDataOnDate(ticker))
-                          .build()));
+          .forEach(ticker ->
+              portfolioBuilder.addInstruments(
+                  MarketDataProto.Instrument.newBuilder()
+                      .setTicker(sortTickerDataOnDate(ticker))
+                      .build()));
       return Optional.of(portfolioBuilder.build());
     } catch (Exception e) {
       log.error("Error on getting the entire market data ", e);
@@ -151,12 +149,11 @@ public class MarketDataDaoImpl implements MarketDataDao {
   private List<MarketDataEntity> generateMarketDataEntities(MarketDataProto.Ticker ticker) {
     String symbol = ticker.getSymbol();
     return ticker.getDataList().stream()
-        .map(
-            value ->
-                MarketDataEntity.builder()
-                    .id(CompositePrimaryKey.builder().ticker(symbol).date(value.getDate()).build())
-                    .price(value.getPrice())
-                    .build())
+        .map(value ->
+            MarketDataEntity.builder()
+                .id(CompositePrimaryKey.builder().ticker(symbol).date(value.getDate()).build())
+                .price(value.getPrice())
+                .build())
         .toList();
   }
 
@@ -164,9 +161,8 @@ public class MarketDataDaoImpl implements MarketDataDao {
     List<MarketDataEntity> marketDataEntities = Lists.newArrayList();
     portfolio
         .getInstrumentsList()
-        .forEach(
-            instrument ->
-                marketDataEntities.addAll(generateMarketDataEntities(instrument.getTicker())));
+        .forEach(instrument ->
+            marketDataEntities.addAll(generateMarketDataEntities(instrument.getTicker())));
     return marketDataEntities;
   }
 
