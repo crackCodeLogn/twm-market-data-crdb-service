@@ -9,7 +9,7 @@ import java.util.Optional;
  */
 public interface MarketTransactionDao {
 
-  Optional<MarketDataProto.Portfolio> getMarketTransactions(String direction);
+  Optional<MarketDataProto.Portfolio> getMarketTransactions(String eventType);
 
   int insertMarketTransactions(MarketDataProto.Portfolio portfolio);
 

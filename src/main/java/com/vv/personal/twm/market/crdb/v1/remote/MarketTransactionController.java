@@ -30,12 +30,12 @@ public class MarketTransactionController {
     return "Failed";
   }
 
-  @GetMapping("/{direction}")
-  public MarketDataProto.Portfolio getTransactions(@PathVariable String direction) {
-    log.info("Received request to get market transactions for '{}'", direction);
+  @GetMapping("/{eventType}")
+  public MarketDataProto.Portfolio getTransactions(@PathVariable String eventType) {
+    log.info("Received request to get market transactions for '{}'", eventType);
     MarketDataProto.Portfolio portfolio =
         marketTransactionService
-            .getEntireMarketTransactions(direction)
+            .getEntireMarketTransactions(eventType)
             .orElse(MarketDataProto.Portfolio.newBuilder().build());
     System.out.println(portfolio); // todo - remove later
     return portfolio;

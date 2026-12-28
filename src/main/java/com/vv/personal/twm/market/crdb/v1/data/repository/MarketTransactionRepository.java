@@ -16,9 +16,9 @@ public interface MarketTransactionRepository
     extends JpaRepository<MarketTransactionEntity, String> {
 
   @Query(
-      value = "SELECT * FROM market_transaction WHERE direction = :direction",
+      value = "SELECT * FROM market_transaction WHERE event_type = :eventType",
       nativeQuery = true)
-  List<MarketTransactionEntity> getAllByDirection(@Param("direction") String direction);
+  List<MarketTransactionEntity> getAllByEventType(@Param("eventType") String eventType);
 
   @Query(
       value =

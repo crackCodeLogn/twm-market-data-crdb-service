@@ -20,8 +20,8 @@ public class MarketTransactionEntity {
   @Column(name = "order_id")
   private String orderId;
 
-  @Column(name = "direction")
-  private String direction;
+  @Column(name = "event_type")
+  private String eventType;
 
   @Column(name = "ticker")
   private String ticker;

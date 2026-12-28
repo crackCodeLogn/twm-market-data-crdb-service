@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface MarketTransactionService extends BackUpAndRestore {
   boolean addMarketTransactions(MarketDataProto.Portfolio portfolio);
 
-  Optional<MarketDataProto.Portfolio> getEntireMarketTransactions(String direction);
+  Optional<MarketDataProto.Portfolio> getEntireMarketTransactions(String eventType);
 
   Optional<MarketDataProto.Portfolio> getDividends(MarketDataProto.AccountType accountType);
 }

@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 /**
+ * Testing only
+ *
  * @author Vivek
  * @since 2023-11-24
  */
@@ -47,6 +49,6 @@ public interface MarketDataPythonEngineFeign {
   MarketDataProto.Ticker getTickerDataWithoutCountryCode(
       @PathVariable String symbol, @PathVariable String start, @PathVariable String end);
 
-  @GetMapping("/proto/mkt/portfolio/{orderDirection}")
-  MarketDataProto.Portfolio getPortfolioData(@PathVariable String orderDirection);
+  //  @GetMapping("/proto/mkt/portfolio/{orderDirection}")
+  //  MarketDataProto.Portfolio getPortfolioData(@PathVariable String orderDirection);
 }

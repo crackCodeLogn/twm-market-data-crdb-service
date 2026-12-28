@@ -25,8 +25,8 @@ public class MarketTransactionServiceImpl implements MarketTransactionService {
   }
 
   @Override
-  public Optional<MarketDataProto.Portfolio> getEntireMarketTransactions(String direction) {
-    return marketTransactionDao.getMarketTransactions(direction);
+  public Optional<MarketDataProto.Portfolio> getEntireMarketTransactions(String eventType) {
+    return marketTransactionDao.getMarketTransactions(eventType);
   }
 
   @Override
