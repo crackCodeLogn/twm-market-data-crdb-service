@@ -21,9 +21,9 @@ public class MarketTransactionDaoImpl implements MarketTransactionDao {
   private final MarketTransactionRepository marketTransactionRepository;
 
   @Override
-  public Optional<MarketDataProto.Portfolio> getMarketTransactions(String direction) {
+  public Optional<MarketDataProto.Portfolio> getMarketTransactions(String eventType) {
     List<MarketDataProto.Instrument> instruments =
-        marketTransactionRepository.getAllByDirection(direction).stream()
+        marketTransactionRepository.getAllByEventType(eventType).stream()
             .map(this::generateMarketTransaction)
             .toList();
 
@@ -64,7 +64,7 @@ public class MarketTransactionDaoImpl implements MarketTransactionDao {
                 .build())
         .setQty(entity.getQuantity())
         .setAccountType(MarketDataProto.AccountType.valueOf(entity.getAccountType()))
-        .setDirection(MarketDataProto.Direction.valueOf(entity.getDirection()))
+        .setEventType(MarketDataProto.EventType.valueOf(entity.getEventType()))
         .putMetaData("cusip", entity.getCusip())
         .putMetaData("transactionType", entity.getTransactionType())
         .putMetaData("orderId", entity.getOrderId())
@@ -87,7 +87,7 @@ public class MarketTransactionDaoImpl implements MarketTransactionDao {
 
     double quantity = instrument.getQty();
     String accountType = instrument.getAccountType().name();
-    String direction = instrument.getDirection().name();
+    String eventType = instrument.getEventType().name();
     String orderId = instrument.getMetaDataOrDefault("orderId", "");
     int settlementDate = Integer.parseInt(instrument.getMetaDataOrDefault("settlementDate", "0"));
     double pricePerShare =
@@ -99,7 +99,7 @@ public class MarketTransactionDaoImpl implements MarketTransactionDao {
 
     return MarketTransactionEntity.builder()
         .orderId(orderId)
-        .direction(direction)
+        .eventType(eventType)
         .ticker(tickerSymbol)
         .quantity(quantity)
         .price(price)

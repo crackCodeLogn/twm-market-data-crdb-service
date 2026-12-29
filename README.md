@@ -18,7 +18,7 @@ market entities.
 #### 2️⃣ **Market Transactions**
 
 - 🔢 **Order ID** *(Primary Key)*
-- 🔼 **Direction** – `BUY` / `SELL`
+- 🔼 **Event Type** – `ET_BUY` / `ET_SELL` / etc
 - 🔖 **Ticker** – Includes stock exchange & country code
 - 🔄 **Quantity Transacted**
 - 💵 **Transaction Price** *(Total Cost)*

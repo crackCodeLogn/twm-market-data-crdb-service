@@ -1,7 +1,7 @@
 create table market_transaction
 (
-    order_id     varchar(51) NOT NULL,
-    direction        varchar(10)  NOT NULL,
+    order_id         varchar(51) NOT NULL,
+    event_type       varchar(32)  NOT NULL,
     ticker           varchar(15)  NOT NULL,
     qty              numeric      not null,
     price            numeric      not null,
@@ -23,3 +23,14 @@ create table market_transaction
 ALTER TABLE market_transaction
 ALTER
 COLUMN order_id TYPE VARCHAR(51);
+
+-- run together as a transaction: widen direction, then rename to event_type
+ALTER TABLE market_transaction
+    ALTER COLUMN direction TYPE VARCHAR(32);
+
+ALTER TABLE market_transaction
+    RENAME COLUMN direction TO event_type;
+
+-- then run update on the column data from BUY -> ET_BUY, SELL -> ET_SELL
+update market_transaction set event_type = 'ET_BUY' where event_type = 'BUY';
+update market_transaction set event_type = 'ET_SELL' where event_type = 'SELL';
