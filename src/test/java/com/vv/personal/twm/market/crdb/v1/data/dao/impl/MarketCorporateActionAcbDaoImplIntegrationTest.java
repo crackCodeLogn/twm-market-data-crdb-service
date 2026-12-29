@@ -33,9 +33,12 @@ class MarketCorporateActionAcbDaoImplIntegrationTest {
     MarketDataProto.Instrument testRecord1 =
         MarketDataProto.Instrument.newBuilder()
             .setEventType(MarketDataProto.EventType.ET_SPINOFF_PCT)
+            .setTicker(
+                MarketDataProto.Ticker.newBuilder()
+                    .setSymbol("A.TO")
+                    .addData(MarketDataProto.Value.newBuilder().setDate(20261228).build())
+                    .build())
             .putMetaData("orderId", "test-spinoff-pct-orderId")
-            .putMetaData("effectiveDate", "20261228")
-            .putMetaData("parentTicker", "A.TO")
             .putMetaData("childTicker", "B.TO")
             .putMetaData("ratio", "0.2")
             .putMetaData("parentAcbPct", "0.9")
@@ -46,9 +49,12 @@ class MarketCorporateActionAcbDaoImplIntegrationTest {
     MarketDataProto.Instrument testRecord2 =
         MarketDataProto.Instrument.newBuilder()
             .setEventType(MarketDataProto.EventType.ET_SPINOFF_FMV)
+            .setTicker(
+                MarketDataProto.Ticker.newBuilder()
+                    .setSymbol("C.TO")
+                    .addData(MarketDataProto.Value.newBuilder().setDate(20261228).build())
+                    .build())
             .putMetaData("orderId", "test-spinoff-fmv-orderId")
-            .putMetaData("effectiveDate", "20261228")
-            .putMetaData("parentTicker", "C.TO")
             .putMetaData("childTicker", "D.TO")
             .putMetaData("ratio", "0.2")
             .putMetaData("fmvPerChild", "12.0")
@@ -59,9 +65,12 @@ class MarketCorporateActionAcbDaoImplIntegrationTest {
     MarketDataProto.Instrument testRecord3 =
         MarketDataProto.Instrument.newBuilder()
             .setEventType(MarketDataProto.EventType.ET_ROC)
+            .setTicker(
+                MarketDataProto.Ticker.newBuilder()
+                    .setSymbol("V.TO")
+                    .addData(MarketDataProto.Value.newBuilder().setDate(20261228).build())
+                    .build())
             .putMetaData("orderId", "test-roc-orderId")
-            .putMetaData("effectiveDate", "20261228")
-            .putMetaData("parentTicker", "V.TO")
             .putMetaData("childTicker", "Z.TO")
             .putMetaData("ratio", "0.25")
             .putMetaData("rocPerShare", "12.0")
