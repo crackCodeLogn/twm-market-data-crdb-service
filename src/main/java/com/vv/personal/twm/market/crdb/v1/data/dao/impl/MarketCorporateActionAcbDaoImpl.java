@@ -63,6 +63,7 @@ public class MarketCorporateActionAcbDaoImpl implements MarketCorporateActionAcb
         MarketDataProto.Instrument.newBuilder()
             .putMetaData("orderId", entity.getOrderId())
             .setEventType(MarketDataProto.EventType.valueOf(entity.getEventType()))
+            .setAccountType(MarketDataProto.AccountType.valueOf(entity.getAccountType()))
             .setTicker(
                 MarketDataProto.Ticker.newBuilder()
                     .setSymbol(entity.getParentTicker())
@@ -73,7 +74,6 @@ public class MarketCorporateActionAcbDaoImpl implements MarketCorporateActionAcb
                     .build())
             .setNotes(entity.getNotes())
             .putMetaData("countryCode", entity.getCountryCode());
-    putIfNotNull(builder, "accountType", entity.getAccountType());
     putIfNotNull(builder, "childTicker", entity.getChildTicker());
     putIfNotNull(builder, "ratio", getNullableStringValue(entity.getRatio()));
     putIfNotNull(builder, "rocPerShare", getNullableStringValue(entity.getRocPerShare()));
@@ -90,12 +90,12 @@ public class MarketCorporateActionAcbDaoImpl implements MarketCorporateActionAcb
       MarketDataProto.Instrument instrument) {
     String eventType = instrument.getEventType().name();
     String notes = instrument.getNotes();
+    String accountType = instrument.getAccountType().name();
 
     String orderId = instrument.getMetaDataMap().get("orderId");
     int effectiveDate = instrument.getTicker().getData(0).getDate();
     String parentTicker = instrument.getTicker().getSymbol();
     String childTicker = getNullableStringValue(instrument, "childTicker");
-    String accountType = getNullableStringValue(instrument, "accountType");
     Double ratio = getNullableDoubleValue(instrument, "ratio");
     Double parentAcbPct = getNullableDoubleValue(instrument, "parentAcbPct");
     Double childAcbPct = getNullableDoubleValue(instrument, "childAcbPct");

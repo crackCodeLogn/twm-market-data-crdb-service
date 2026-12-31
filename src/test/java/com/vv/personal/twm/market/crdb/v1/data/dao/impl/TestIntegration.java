@@ -9,12 +9,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-
 import org.apache.commons.lang3.time.StopWatch;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+@Disabled("un-disable when actually trying to test the mkt-data-engine")
 @SpringBootTest
 class TestIntegration {
 
@@ -113,11 +114,10 @@ class TestIntegration {
             "CASH.TO");
     List<Callable<String>> callables = new ArrayList<>();
     for (String imnt : imnts)
-      callables.add(
-          () -> {
-            System.out.println("Invoking ticker name for " + imnt);
-            return marketDataPythonEngineFeign.getTickerName(imnt);
-          });
+      callables.add(() -> {
+        System.out.println("Invoking ticker name for " + imnt);
+        return marketDataPythonEngineFeign.getTickerName(imnt);
+      });
     List<Future<String>> futures;
     StopWatch stopWatch = StopWatch.createStarted();
     try {
