@@ -52,6 +52,7 @@ create table market_corp_act_acb
             AND fmv_per_child IS NOT NULL
         )
     ),
+    CHECK (event_type <> 'ET_SPLIT' OR (ratio > 0 AND ratio <> 1)),
 
     PRIMARY KEY (order_id)
 );
