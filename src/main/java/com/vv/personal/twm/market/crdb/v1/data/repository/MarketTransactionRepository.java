@@ -22,7 +22,7 @@ public interface MarketTransactionRepository
 
   @Query(
       value =
-          "SELECT * FROM market_transaction WHERE account_type = :accountType AND order_id ~ 'DIVIDEND.*'",
+          "SELECT * FROM market_transaction WHERE account_type = :accountType AND event_type = 'ET_DIV'",
       nativeQuery = true)
   List<MarketTransactionEntity> getAllDividendsByAccountType(String accountType);
 }
