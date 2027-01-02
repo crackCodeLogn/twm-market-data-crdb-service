@@ -131,6 +131,17 @@ public class MarketDataDaoImpl implements MarketDataDao {
             .build());
   }
 
+  @Override
+  public boolean upsertSingleTicker(MarketDataProto.Ticker ticker) {
+    if (ticker == null || ticker.getSymbol().isEmpty() || ticker.getDataCount() == 0) return false;
+
+    String imnt = ticker.getSymbol();
+    int date = ticker.getData(0).getDate();
+    double price = ticker.getData(0).getPrice();
+
+    return marketDataRepository.upsertSingleTicker(date, imnt, price) == 1;
+  }
+
   /**
    * Sorts the entire data values for a ticker in increasing order of date
    *

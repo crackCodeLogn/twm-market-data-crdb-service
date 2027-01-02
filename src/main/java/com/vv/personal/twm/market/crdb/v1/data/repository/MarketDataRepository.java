@@ -54,4 +54,12 @@ public interface MarketDataRepository extends JpaRepository<MarketDataEntity, Co
       value = "DELETE from market_data where ticker = :ticker and date in (:dates)",
       nativeQuery = true)
   int deleteAllByTickerAndDates(String ticker, List<Integer> dates);
+
+  @Modifying
+  @Transactional
+  @Query(
+      value = "UPSERT INTO market_data (date, ticker, price) VALUES (:date, :ticker, :price)",
+      nativeQuery = true)
+  int upsertSingleTicker(
+      @Param("date") int date, @Param("ticker") String ticker, @Param("price") double price);
 }

@@ -24,4 +24,6 @@ public interface MarketDataService extends BackUpAndRestore {
   boolean deleteMarketDataByTickerAndDate(String ticker, int date);
 
   int deleteMarketDataByTickerAndDates(String ticker, List<Integer> dates);
+
+  boolean upsertMarketDataForSingleTicker(MarketDataProto.Ticker ticker);
 }

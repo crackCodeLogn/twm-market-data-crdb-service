@@ -1,6 +1,7 @@
 package com.vv.personal.twm.market.crdb.v1.data.dao.impl;
 
 import static com.vv.personal.twm.market.crdb.v1.data.TestConstants.DELTA_PRECISION;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -236,5 +237,37 @@ public class MarketDataServiceDaoImplIntegrationTest {
     // cleanup
     marketDataDao.deleteMarketDataByTicker("test-v5.to");
     marketDataDao.deleteMarketDataByTicker("test-v6.to");
+  }
+
+  @Test
+  void upsertSingleTicker() {
+    marketDataDao.deleteMarketDataByTicker("test-v9.to");
+
+    MarketDataProto.Ticker ticker =
+        MarketDataProto.Ticker.newBuilder()
+            .setSymbol("test-v9.to")
+            .addData(MarketDataProto.Value.newBuilder().setDate(20270101).setPrice(90.0).build())
+            .build();
+
+    // insert
+    assertThat(marketDataDao.upsertSingleTicker(ticker)).isTrue();
+    Optional<MarketDataProto.Ticker> marketDataByTicker =
+        marketDataDao.getMarketDataByTicker("test-v9.to");
+    assertThat(marketDataByTicker).isPresent();
+    assertThat(marketDataByTicker.get()).isEqualTo(ticker);
+
+    // upsert
+    ticker =
+        MarketDataProto.Ticker.newBuilder()
+            .setSymbol("test-v9.to")
+            .addData(MarketDataProto.Value.newBuilder().setDate(20270101).setPrice(93.0).build())
+            .build();
+    assertThat(marketDataDao.upsertSingleTicker(ticker)).isTrue();
+    marketDataByTicker = marketDataDao.getMarketDataByTicker("test-v9.to");
+    assertThat(marketDataByTicker).isPresent();
+    assertThat(marketDataByTicker.get()).isEqualTo(ticker);
+
+    // cleanup
+    marketDataDao.deleteMarketDataByTicker("test-v9.to");
   }
 }

@@ -61,6 +61,11 @@ public class MarketDataServiceImpl implements MarketDataService {
   }
 
   @Override
+  public boolean upsertMarketDataForSingleTicker(MarketDataProto.Ticker ticker) {
+    return marketDataDao.upsertSingleTicker(ticker);
+  }
+
+  @Override
   public String extractDataInDelimitedFormat(String delimiter) {
     throw new UnsupportedOperationException("Not supported yet.");
   }

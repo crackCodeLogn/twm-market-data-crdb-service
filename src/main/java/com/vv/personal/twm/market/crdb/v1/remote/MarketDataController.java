@@ -31,6 +31,19 @@ public class MarketDataController {
     return "Failed";
   }
 
+  @PutMapping("/data-single-ticker/")
+  public String upsertMarketDataForSingleTicker(@RequestBody MarketDataProto.Ticker ticker) {
+    log.info("Received request to upsert '{}' ticker into db", ticker);
+    try {
+      boolean result = marketDataService.upsertMarketDataForSingleTicker(ticker);
+      if (result) return "Done";
+      return "Failed";
+    } catch (Exception e) {
+      log.error("Failed to write all data correctly. ", e);
+    }
+    return "Failed";
+  }
+
   @PostMapping("/data/")
   public String addMarketData(@RequestBody MarketDataProto.Portfolio portfolio) {
     log.info("Received request to add '{}' portfolio into db", portfolio);

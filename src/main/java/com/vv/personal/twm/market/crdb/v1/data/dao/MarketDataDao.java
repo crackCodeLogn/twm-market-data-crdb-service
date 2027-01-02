@@ -27,4 +27,6 @@ public interface MarketDataDao {
   int deleteMarketDataByTickerAndDates(String ticker, List<Integer> dates);
 
   Optional<MarketDataProto.Portfolio> getLimitedDataByTicker(String ticker, int numberOfRecords);
+
+  boolean upsertSingleTicker(MarketDataProto.Ticker ticker);
 }

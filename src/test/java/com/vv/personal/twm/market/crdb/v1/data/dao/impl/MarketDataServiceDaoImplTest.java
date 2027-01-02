@@ -1,8 +1,13 @@
 package com.vv.personal.twm.market.crdb.v1.data.dao.impl;
 
 import static com.vv.personal.twm.market.crdb.v1.data.TestConstants.DELTA_PRECISION;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -211,6 +216,51 @@ class MarketDataServiceDaoImplTest {
     assertEquals(20241029, instrument.getTicker().getData(0).getDate());
     assertEquals(20241028, instrument.getTicker().getData(1).getDate());
     assertEquals(20241027, instrument.getTicker().getData(2).getDate());
+  }
+
+  @Test
+  void upsertSingleTicker_Fail1() {
+    assertThat(marketDataDao.upsertSingleTicker(null)).isFalse();
+  }
+
+  @Test
+  void upsertSingleTicker_Fail2() {
+    assertThat(marketDataDao.upsertSingleTicker(MarketDataProto.Ticker.newBuilder().build()))
+        .isFalse();
+  }
+
+  @Test
+  void upsertSingleTicker_Fail3() {
+    assertThat(
+            marketDataDao.upsertSingleTicker(
+                MarketDataProto.Ticker.newBuilder().setSymbol("test-v9.to").build()))
+        .isFalse();
+  }
+
+  @Test
+  void upsertSingleTicker_Fail4() {
+    MarketDataProto.Ticker ticker =
+        MarketDataProto.Ticker.newBuilder()
+            .setSymbol("test-v9.to")
+            .addData(MarketDataProto.Value.newBuilder().setDate(20270101).setPrice(90.0).build())
+            .build();
+    when(marketDataRepository.upsertSingleTicker(anyInt(), anyString(), anyDouble())).thenReturn(0);
+
+    assertThat(marketDataDao.upsertSingleTicker(ticker)).isFalse();
+    verify(marketDataRepository, times(1)).upsertSingleTicker(anyInt(), anyString(), anyDouble());
+  }
+
+  @Test
+  void upsertSingleTicker_Pass() {
+    MarketDataProto.Ticker ticker =
+        MarketDataProto.Ticker.newBuilder()
+            .setSymbol("test-v9.to")
+            .addData(MarketDataProto.Value.newBuilder().setDate(20270101).setPrice(90.0).build())
+            .build();
+    when(marketDataRepository.upsertSingleTicker(anyInt(), anyString(), anyDouble())).thenReturn(1);
+
+    assertThat(marketDataDao.upsertSingleTicker(ticker)).isTrue();
+    verify(marketDataRepository, times(1)).upsertSingleTicker(anyInt(), anyString(), anyDouble());
   }
 
   private MarketDataEntity generateMarketDataEntity(String ticker, int date, double price) {
